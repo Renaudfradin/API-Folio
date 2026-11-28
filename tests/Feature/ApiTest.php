@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Article;
+use App\Models\Block;
 use App\Models\Camera;
 use App\Models\Category;
 use App\Models\Experience;
@@ -105,6 +106,51 @@ it('lists only active photographies and shows one by slug', function () {
 
     $this->getJson('/api/photography/missing-photo')->assertNotFound();
     $this->getJson('/api/photography/hidden-photo')->assertNotFound();
+});
+
+it('lists active experiences in the chosen order', function () {
+    Experience::factory()->create(['active' => true, 'slug' => 'shown-last', 'position' => 2]);
+    Experience::factory()->create(['active' => true, 'slug' => 'shown-first', 'position' => 1]);
+    Experience::factory()->create(['active' => false, 'slug' => 'hidden-between', 'position' => 1]);
+
+    $this->getJson('/api/experiences')
+        ->assertOk()
+        ->assertJsonCount(2, 'data')
+        ->assertJsonPath('data.0.slug', 'shown-first')
+        ->assertJsonPath('data.0.position', 1)
+        ->assertJsonPath('data.1.slug', 'shown-last')
+        ->assertJsonPath('data.1.position', 2);
+});
+
+it('lists only active blocks and shows one by slug', function () {
+    Block::factory()->create([
+        'active' => true,
+        'slug' => 'visible-block',
+        'title' => 'Présentation',
+        'content' => [
+            'intro' => [
+                'type' => 'paragraph',
+                'data' => ['content' => '<p>Bonjour</p>'],
+            ],
+        ],
+    ]);
+    Block::factory()->create(['active' => false, 'slug' => 'hidden-block']);
+
+    $this->getJson('/api/blocks')
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.slug', 'visible-block')
+        ->assertJsonPath('data.0.title', 'Présentation')
+        ->assertJsonPath('data.0.content.0.type', 'paragraph')
+        ->assertJsonPath('data.0.content.0.content', '<p>Bonjour</p>');
+
+    $this->getJson('/api/block/visible-block')
+        ->assertOk()
+        ->assertJsonPath('data.slug', 'visible-block')
+        ->assertJsonPath('data.content.0.content', '<p>Bonjour</p>');
+
+    $this->getJson('/api/block/missing-block')->assertNotFound();
+    $this->getJson('/api/block/hidden-block')->assertNotFound();
 });
 
 it('lists only active experiences and shows one by slug', function () {

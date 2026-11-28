@@ -2,9 +2,12 @@
 
 namespace App\Filament\Resources\Blocks\Schemas;
 
-use Filament\Forms\Components\MarkdownEditor;
+use App\Filament\Content\ContentBlocks;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Str;
 
 class BlockForm
 {
@@ -14,11 +17,18 @@ class BlockForm
             ->components([
                 TextInput::make('title')
                     ->label('Titre')
+                    ->live(onBlur: true)
+                    ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug((string) $state)))
                     ->required(),
-                MarkdownEditor::make('content')
-                    ->label('Contenu')
-                    ->required()
-                    ->columnSpanFull(),
+                TextInput::make('slug')
+                    ->label('Slug')
+                    ->required(),
+                ContentBlocks::builder('blocks'),
+                Toggle::make('active')
+                    ->label('Actif')
+                    ->onColor('success')
+                    ->offColor('danger')
+                    ->inline(false),
             ]);
     }
 }

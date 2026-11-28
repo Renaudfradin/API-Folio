@@ -12,7 +12,7 @@ class ExperienceController extends Controller
     #[OA\Response(response: 200, description: 'Get active experiences')]
     public function index()
     {
-        return ExperienceResource::collection(Experience::active()->get());
+        return ExperienceResource::collection(Experience::active()->ordered()->get());
     }
 
     #[OA\Get(path: '/api/experience/{experience}', summary: 'Get an experience', tags: ['Experiences'])]

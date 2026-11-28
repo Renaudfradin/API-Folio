@@ -18,6 +18,7 @@ class ExperienceResource extends JsonResource
             'start_date' => $this->start_date?->toDateString(),
             'end_date' => $this->end_date?->toDateString(),
             'type' => $this->type,
+            'position' => $this->position,
         ];
     }
 }

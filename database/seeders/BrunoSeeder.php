@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Enums\Serie;
 use App\Enums\Stack;
 use App\Models\Article;
+use App\Models\Block;
 use App\Models\Camera;
 use App\Models\Category;
 use App\Models\Photography;
@@ -82,5 +83,19 @@ class BrunoSeeder extends Seeder
         if ($project->documents()->doesntExist()) {
             $project->documents()->create(['image' => 'project/bruno-test.jpg']);
         }
+
+        Block::query()->updateOrCreate(
+            ['slug' => 'bruno-test-block'],
+            [
+                'title' => 'Bruno Test Block',
+                'content' => [
+                    'bruno-paragraph' => [
+                        'type' => 'paragraph',
+                        'data' => ['content' => '<p>Test content for Bruno CI.</p>'],
+                    ],
+                ],
+                'active' => true,
+            ]
+        );
     }
 }

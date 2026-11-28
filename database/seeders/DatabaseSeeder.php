@@ -43,6 +43,7 @@ class DatabaseSeeder extends Seeder
             'camera_id' => Camera::factory()->create()->id,
         ]);
         Block::factory(12)->create();
+        $this->call(BlockSeeder::class);
         Project::factory(12)->create();
 
         if (app()->environment('local', 'testing')) {
