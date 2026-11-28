@@ -12,10 +12,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('experiences', function (Blueprint $table) {
-            $table->unsignedInteger('position')->default(0)->after('active');
-            $table->index('position');
-        });
+        if (! Schema::hasColumn('experiences', 'position')) {
+            Schema::table('experiences', function (Blueprint $table) {
+                $table->unsignedInteger('position')->default(0)->after('active');
+                $table->index('position');
+            });
+        }
 
         $ids = DB::table('experiences')->orderByDesc('id')->pluck('id');
 
