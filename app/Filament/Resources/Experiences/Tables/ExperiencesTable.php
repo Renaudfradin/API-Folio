@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Experiences\Tables;
 
 use App\Models\Experience;
+use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -19,8 +20,17 @@ class ExperiencesTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->defaultSort('id', 'desc')
+            ->defaultSort('position')
+            ->reorderable('position')
+            ->reorderRecordsTriggerAction(
+                fn (Action $action, bool $isReordering): Action => $action
+                    ->button()
+                    ->label($isReordering ? 'Terminer' : 'Changer l’ordre'),
+            )
             ->columns([
+                TextColumn::make('position')
+                    ->label('Ordre')
+                    ->sortable(),
                 TextColumn::make('title')
                     ->label('Titre')
                     ->sortable()

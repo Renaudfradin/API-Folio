@@ -30,6 +30,7 @@ it('has correct fillable fields', function () {
         'end_date',
         'type',
         'active',
+        'position',
     ];
 
     expect($experience->getFillable())->toBe($expectedFillable);

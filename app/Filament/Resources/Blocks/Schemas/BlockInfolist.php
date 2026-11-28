@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Blocks\Schemas;
 
+use App\Filament\Content\ContentBlocks;
+use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 
@@ -13,9 +15,12 @@ class BlockInfolist
             ->components([
                 TextEntry::make('title')
                     ->label('Titre'),
-                TextEntry::make('content')
-                    ->label('Contenu')
-                    ->columnSpanFull(),
+                TextEntry::make('slug')
+                    ->label('Slug'),
+                ContentBlocks::entry(),
+                IconEntry::make('active')
+                    ->label('Actif')
+                    ->boolean(),
             ]);
     }
 }

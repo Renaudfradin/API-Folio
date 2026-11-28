@@ -25,7 +25,7 @@ Collection Git-native des endpoints publics de l'API (`/api/*`).
 
 Les requêtes de détail utilisent des slugs configurables :
 
-- `articleSlug`, `cameraSlug`, `categorySlug`, `photographySlug`, `projectSlug`
+- `articleSlug`, `cameraSlug`, `categorySlug`, `photographySlug`, `projectSlug`, `blockSlug`
 
 En local/CI, exécutez le seeder Bruno pour créer des enregistrements de test :
 
@@ -45,7 +45,8 @@ bruno/
 ├── Categories/
 ├── Experiences/      # list uniquement (pas de route show)
 ├── Photographies/
-└── Projects/
+├── Projects/
+└── Blocks/           # Présentation, Compétences & Parcours, Travaillons ensemble
 ```
 
 ## CLI

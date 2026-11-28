@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\BlockController;
 use App\Http\Controllers\CameraController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ExperienceController;
@@ -44,3 +45,5 @@ Route::get('/article/{article:slug}', [ArticleController::class, 'show']);
 Route::post('/article/{article:slug}/read', [ArticleController::class, 'read']);
 Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/category/{category:slug}', [CategoryController::class, 'show']);
+Route::get('/blocks', [BlockController::class, 'index']);
+Route::get('/block/{block:slug}', [BlockController::class, 'show']);
