@@ -10,6 +10,11 @@ use Throwable;
 
 class GitHubStatsOverview extends StatsOverviewWidget
 {
+    public static function canView(): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
     protected static bool $isDiscovered = false;
 
     protected static ?int $sort = 1;

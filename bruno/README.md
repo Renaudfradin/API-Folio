@@ -25,7 +25,7 @@ Collection Git-native des endpoints publics de l'API (`/api/*`).
 
 Les requêtes de détail utilisent des slugs configurables :
 
-- `articleSlug`, `cameraSlug`, `categorySlug`, `photographySlug`, `projectSlug`, `blockSlug`
+- `articleSlug`, `cameraSlug`, `categorySlug`, `photographySlug`, `projectSlug`, `blockSlug`, `experienceSlug`, `collectionSlug`
 
 En local/CI, exécutez le seeder Bruno pour créer des enregistrements de test :
 
@@ -43,8 +43,9 @@ bruno/
 ├── Articles/         # list + show
 ├── Cameras/
 ├── Categories/
-├── Experiences/      # list uniquement (pas de route show)
+├── Experiences/      # list + show
 ├── Photographies/
+├── Collections/
 ├── Projects/
 └── Blocks/           # Présentation, Compétences & Parcours, Travaillons ensemble
 ```
@@ -59,7 +60,8 @@ npm run bruno:run:ci     # environnement CI (rapport JUnit)
 
 ## Notes
 
-- Tous les endpoints sont **GET publics**, sans authentification (rate limit : 60 req/min)
-- `/api/health` est documenté ici mais absent de la spec OpenAPI Swagger
-- `/api/experience/{slug}` est documenté dans Swagger mais **non implémenté** dans les routes Laravel
+- Les endpoints de lecture sont **GET publics**, sans authentification (rate limit : 60 req/min)
+- `POST /api/article/{slug}/read` enregistre une lecture complète (rate limit plus strict)
+- `/api/health` renvoie uniquement `status` et `timestamp` (pas d’état interne de la base)
+- `/api/experience/{slug}` est implémenté dans les routes Laravel
 - Ne pas committer de secrets dans les fichiers d'environnement Bruno

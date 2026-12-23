@@ -16,18 +16,15 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
 Route::get('/health', function () {
-    $database = rescue(
-        fn () => DB::connection()->getPdo() ? 'connected' : 'disconnected',
-        'disconnected',
+    $healthy = rescue(
+        fn () => (bool) DB::connection()->getPdo(),
+        false,
         false,
     );
-
-    $healthy = $database === 'connected';
 
     return response()->json([
         'status' => $healthy ? 'healthy' : 'unhealthy',
         'timestamp' => now()->toISOString(),
-        'database' => $database,
     ], $healthy ? 200 : 503);
 });
 Route::get('/cameras', [CameraController::class, 'index']);
@@ -42,7 +39,8 @@ Route::get('/experiences', [ExperienceController::class, 'index']);
 Route::get('/experience/{experience:slug}', [ExperienceController::class, 'show']);
 Route::get('/articles', [ArticleController::class, 'index']);
 Route::get('/article/{article:slug}', [ArticleController::class, 'show']);
-Route::post('/article/{article:slug}/read', [ArticleController::class, 'read']);
+Route::post('/article/{article:slug}/read', [ArticleController::class, 'read'])
+    ->middleware('throttle:article-read');
 Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/category/{category:slug}', [CategoryController::class, 'show']);
 Route::get('/blocks', [BlockController::class, 'index']);

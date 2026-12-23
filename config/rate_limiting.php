@@ -22,4 +22,8 @@ return [
     'login' => [
         'limit' => (int) env('RATE_LIMIT_LOGIN', 5),
     ],
+
+    'article_read' => [
+        'limit' => (int) env('RATE_LIMIT_ARTICLE_READ', 10),
+    ],
 ];

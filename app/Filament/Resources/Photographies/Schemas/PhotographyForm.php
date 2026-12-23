@@ -47,6 +47,13 @@ class PhotographyForm
                     ->disk('scaleway')
                     ->directory('photography')
                     ->image()
+                    ->acceptedFileTypes([
+                        'image/jpeg',
+                        'image/png',
+                        'image/webp',
+                        'image/gif',
+                        'image/avif',
+                    ])
                     ->maxSize(10240)
                     ->required()
                     ->columnSpanFull(),

@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Concerns;
 
+use App\Support\HtmlContentSanitizer;
 use Illuminate\Support\Facades\Storage;
 
 trait TransformsArticleContent
@@ -29,16 +30,16 @@ trait TransformsArticleContent
                 return match ($type) {
                     'heading' => [
                         'type' => 'heading',
-                        'content' => $data['content'] ?? null,
+                        'content' => isset($data['content']) ? trim(strip_tags((string) $data['content'])) : null,
                         'level' => $data['level'] ?? null,
                     ],
                     'paragraph' => [
                         'type' => 'paragraph',
-                        'content' => $data['content'] ?? null,
+                        'content' => HtmlContentSanitizer::sanitize(isset($data['content']) ? (string) $data['content'] : null),
                     ],
                     'text' => [
                         'type' => 'text',
-                        'content' => $data['content'] ?? null,
+                        'content' => isset($data['content']) ? trim(strip_tags((string) $data['content'])) : null,
                     ],
                     'image' => [
                         'type' => 'image',

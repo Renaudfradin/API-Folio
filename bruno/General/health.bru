@@ -17,6 +17,6 @@ tests {
 
   test("response is healthy", function() {
     expect(res.getBody()).to.have.property("status", "healthy");
-    expect(res.getBody()).to.have.property("database");
+    expect(res.getBody()).to.not.have.property("database");
   });
 }

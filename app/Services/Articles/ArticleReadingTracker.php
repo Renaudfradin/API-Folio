@@ -33,7 +33,11 @@ class ArticleReadingTracker
             $article->getKey(),
             $locale,
             $type,
-            hash('sha256', (request()->ip() ?? '').'|'.(request()->userAgent() ?? '')),
+            hash_hmac(
+                'sha256',
+                (request()->ip() ?? '').'|'.(request()->userAgent() ?? ''),
+                (string) config('app.key'),
+            ),
         );
 
         if (! Cache::add($key, true, now()->addHours(self::DEDUPE_HOURS))) {

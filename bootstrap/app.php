@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->throttleApi('api');
 
+        $middleware->append(SecurityHeaders::class);
+
         $middleware->validateCsrfTokens(except: [
             'instagram/webhook',
         ]);
@@ -24,7 +27,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         if (filled($trustedProxies)) {
             $middleware->trustProxies(
-                at: $trustedProxies === '*' ? '*' : array_map('trim', explode(',', $trustedProxies)),
+                at: $trustedProxies === '*'
+                    ? '*'
+                    : array_values(array_filter(array_map('trim', explode(',', $trustedProxies)))),
             );
         }
     })

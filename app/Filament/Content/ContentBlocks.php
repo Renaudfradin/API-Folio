@@ -2,6 +2,7 @@
 
 namespace App\Filament\Content;
 
+use App\Support\HtmlContentSanitizer;
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\FileUpload;
@@ -61,6 +62,9 @@ class ContentBlocks
                         ? FontWeight::Bold
                         : null)
                     ->html(fn (Get $get): bool => $get('type') === 'paragraph')
+                    ->formatStateUsing(fn (?string $state, Get $get): ?string => $get('type') === 'paragraph'
+                        ? HtmlContentSanitizer::sanitize($state)
+                        : $state)
                     ->prose(fn (Get $get): bool => $get('type') === 'paragraph')
                     ->visible(fn (Get $get): bool => in_array($get('type'), ['heading', 'paragraph', 'text'], true))
                     ->columnSpanFull(),
@@ -155,7 +159,7 @@ class ContentBlocks
 
         return match ($kind) {
             'pdf' => str_ends_with($name, '.pdf'),
-            'image' => (bool) preg_match('/\.(avif|gif|jpe?g|png|svg|webp)$/', $name),
+            'image' => (bool) preg_match('/\.(avif|gif|jpe?g|png|webp)$/', $name),
             default => false,
         };
     }
@@ -242,6 +246,14 @@ class ContentBlocks
                         ->directory($directory)
                         ->visibility('public')
                         ->image()
+                        ->acceptedFileTypes([
+                            'image/jpeg',
+                            'image/png',
+                            'image/webp',
+                            'image/gif',
+                            'image/avif',
+                        ])
+                        ->maxSize(5120)
                         ->imagePreviewHeight('16rem')
                         ->panelLayout('grid')
                         ->openable()

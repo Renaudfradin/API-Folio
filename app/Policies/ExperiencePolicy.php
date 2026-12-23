@@ -4,12 +4,9 @@ namespace App\Policies;
 
 use App\Models\Experience;
 use App\Models\User;
-use App\Traits\HasRoleBasedVisibility;
 
 class ExperiencePolicy
 {
-    use HasRoleBasedVisibility;
-
     public function viewAny(User $user): bool
     {
         return true;
@@ -22,31 +19,31 @@ class ExperiencePolicy
 
     public function create(User $user): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function update(User $user, Experience $experience): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function delete(User $user, Experience $experience): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function restore(User $user, Experience $experience): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function forceDelete(User $user, Experience $experience): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function reorder(User $user): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 }

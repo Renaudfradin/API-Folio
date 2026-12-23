@@ -4,12 +4,9 @@ namespace App\Policies;
 
 use App\Models\Document;
 use App\Models\User;
-use App\Traits\HasRoleBasedVisibility;
 
 class DocumentPolicy
 {
-    use HasRoleBasedVisibility;
-
     public function viewAny(User $user): bool
     {
         return true;
@@ -22,26 +19,26 @@ class DocumentPolicy
 
     public function create(User $user): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function update(User $user, Document $document): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function delete(User $user, Document $document): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function restore(User $user, Document $document): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function forceDelete(User $user, Document $document): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 }

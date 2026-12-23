@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\RestrictApiDocumentation;
 use L5Swagger\Generator;
 use OpenApi\scan;
 
@@ -68,9 +69,9 @@ return [
              * Middleware allows to prevent unexpected access to API documentation
              */
             'middleware' => [
-                'api' => ['throttle:strict'],
+                'api' => ['throttle:strict', RestrictApiDocumentation::class],
                 'asset' => ['throttle:strict'],
-                'docs' => ['throttle:strict'],
+                'docs' => ['throttle:strict', RestrictApiDocumentation::class],
                 'oauth2_callback' => ['throttle:strict'],
             ],
 

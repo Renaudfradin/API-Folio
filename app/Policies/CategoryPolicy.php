@@ -4,12 +4,9 @@ namespace App\Policies;
 
 use App\Models\Category;
 use App\Models\User;
-use App\Traits\HasRoleBasedVisibility;
 
 class CategoryPolicy
 {
-    use HasRoleBasedVisibility;
-
     public function viewAny(User $user): bool
     {
         return true;
@@ -22,26 +19,26 @@ class CategoryPolicy
 
     public function create(User $user): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function update(User $user, Category $category): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function delete(User $user, Category $category): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function restore(User $user, Category $category): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function forceDelete(User $user, Category $category): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 }
