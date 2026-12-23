@@ -11,9 +11,10 @@ class UserInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('name'),
+                TextEntry::make('name')
+                    ->label('Nom'),
                 TextEntry::make('email')
-                    ->label('Email address'),
+                    ->label('Adresse e-mail'),
                 TextEntry::make('email_verified_at')
                     ->dateTime()
                     ->placeholder('-'),
@@ -23,7 +24,8 @@ class UserInfolist
                 TextEntry::make('updated_at')
                     ->dateTime()
                     ->placeholder('-'),
-                TextEntry::make('role'),
+                TextEntry::make('role')
+                    ->label('Rôle'),
             ]);
     }
 }

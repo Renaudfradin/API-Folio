@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users\Pages;
 
+use App\Enums\Role;
 use App\Filament\Resources\Users\UserResource;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ViewAction;
@@ -17,6 +18,15 @@ class EditUser extends EditRecord
             ViewAction::make(),
             DeleteAction::make(),
         ];
+    }
+
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        $role = $this->getRecord()->role;
+
+        $data['role'] = $role instanceof Role ? $role->value : $role;
+
+        return $data;
     }
 
     protected function mutateFormDataBeforeSave(array $data): array

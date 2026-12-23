@@ -10,6 +10,8 @@ use App\Models\Employment;
 use App\Models\Experience;
 use App\Models\Photography;
 use App\Models\Project;
+use Filament\Schemas\Components\Component;
+use Filament\Schemas\Components\Section;
 use Filament\Support\Enums\IconPosition;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
@@ -22,6 +24,17 @@ class StatsOverview extends StatsOverviewWidget
     protected ?string $heading = 'Aperçu';
 
     protected ?string $description = 'Photographies, projets, expériences et candidatures';
+
+    public function getSectionContentComponent(): Component
+    {
+        $component = parent::getSectionContentComponent();
+
+        if ($component instanceof Section) {
+            $component->icon(Heroicon::OutlinedSquares2x2);
+        }
+
+        return $component;
+    }
 
     protected function getColumns(): int|array|null
     {

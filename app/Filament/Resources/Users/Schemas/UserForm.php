@@ -14,9 +14,10 @@ class UserForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->label('Nom')
                     ->required(),
                 TextInput::make('email')
-                    ->label('Email address')
+                    ->label('Adresse e-mail')
                     ->email()
                     ->required(),
                 DateTimePicker::make('email_verified_at'),
@@ -25,6 +26,7 @@ class UserForm
                     ->dehydrated(fn (?string $state): bool => filled($state))
                     ->required(fn (string $operation): bool => $operation === 'create'),
                 Select::make('role')
+                    ->label('Rôle')
                     ->options([
                         'admin' => 'Admin',
                         'user' => 'User',

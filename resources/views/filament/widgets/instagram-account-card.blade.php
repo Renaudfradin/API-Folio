@@ -2,6 +2,11 @@
     <div class="fi-sc-section">
         <section class="fi-section fi-section-not-contained fi-section-has-header">
             <header class="fi-section-header">
+                <svg class="fi-icon fi-size-lg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <rect x="3.75" y="3.75" width="16.5" height="16.5" rx="5" />
+                    <circle cx="12" cy="12" r="3.75" />
+                    <circle cx="16.85" cy="7.15" r="0.9" fill="currentColor" stroke="none" />
+                </svg>
                 <div class="fi-section-header-content fi-section-header-content-has-heading">
                     <div class="fi-section-header-text-ctn">
                         <h3 class="fi-section-header-heading">Instagram</h3>

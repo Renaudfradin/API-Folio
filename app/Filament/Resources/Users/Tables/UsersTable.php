@@ -17,11 +17,13 @@ class UsersTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label('Nom')
                     ->searchable(),
                 TextColumn::make('email')
-                    ->label('Email address')
+                    ->label('Adresse e-mail')
                     ->searchable(),
                 TextColumn::make('role')
+                    ->label('Rôle')
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -34,6 +36,7 @@ class UsersTable
             ])
             ->filters([
                 SelectFilter::make('role')
+                    ->label('Rôle')
                     ->options([
                         'admin' => 'Admin',
                         'user' => 'User',
