@@ -42,6 +42,10 @@ class TranslationReply
     {
         $reply = trim($reply);
 
+        if (strlen($reply) > 200000) {
+            throw new RuntimeException('La réponse de traduction est trop volumineuse.');
+        }
+
         if (preg_match('/```(?:json)?\s*(.*?)```/s', $reply, $matches) === 1) {
             $reply = trim($matches[1]);
         }

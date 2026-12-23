@@ -1,9 +1,16 @@
 {
   "CORSRules": [
     {
-      "AllowedOrigins": ["*"],
+      "AllowedOrigins": [
+        "https://renaudfradin.vercel.app",
+        "https://renaudfradinphoto.vercel.app",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+      ],
       "AllowedHeaders": ["*"],
-      "AllowedMethods": ["GET", "HEAD", "POST", "PUT", "DELETE"],
+      "AllowedMethods": ["GET", "HEAD"],
       "MaxAgeSeconds": 3000,
       "ExposeHeaders": ["Etag"]
     }

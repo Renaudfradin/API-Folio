@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\HtmlContentSanitizer;
 use App\Traits\HasActiveRouteBinding;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -29,5 +30,12 @@ class Block extends Model
     public function scopeActive($query)
     {
         return $query->where('active', true);
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (Block $block): void {
+            $block->content = HtmlContentSanitizer::sanitizeBlocks($block->content);
+        });
     }
 }

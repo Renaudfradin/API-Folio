@@ -4,12 +4,9 @@ namespace App\Policies;
 
 use App\Models\Block;
 use App\Models\User;
-use App\Traits\HasRoleBasedVisibility;
 
 class BlockPolicy
 {
-    use HasRoleBasedVisibility;
-
     public function viewAny(User $user): bool
     {
         return true;
@@ -22,26 +19,26 @@ class BlockPolicy
 
     public function create(User $user): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function update(User $user, Block $block): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function delete(User $user, Block $block): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function restore(User $user, Block $block): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function forceDelete(User $user, Block $block): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 }

@@ -1,5 +1,9 @@
 <?php
 
+$defaultOrigins = env('APP_ENV') === 'production'
+    ? 'https://renaudfradin.vercel.app,https://renaudfradinphoto.vercel.app'
+    : 'http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173';
+
 return [
 
     /*
@@ -17,9 +21,12 @@ return [
 
     'paths' => ['api/*', 'sanctum/csrf-cookie'],
 
-    'allowed_methods' => ['*'],
+    'allowed_methods' => ['GET', 'POST', 'HEAD', 'OPTIONS'],
 
-    'allowed_origins' => array_filter(explode(',', env('CORS_ALLOWED_ORIGINS', '*'))),
+    'allowed_origins' => array_values(array_unique(array_filter(array_map(
+        static fn (string $origin): string => rtrim(trim($origin), '/'),
+        explode(',', (string) env('CORS_ALLOWED_ORIGINS', $defaultOrigins)),
+    )))),
 
     'allowed_origins_patterns' => [],
 

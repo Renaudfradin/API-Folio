@@ -63,6 +63,14 @@ class ArticleForm
                     ->directory('articles')
                     ->visibility('public')
                     ->image()
+                    ->acceptedFileTypes([
+                        'image/jpeg',
+                        'image/png',
+                        'image/webp',
+                        'image/gif',
+                        'image/avif',
+                    ])
+                    ->maxSize(5120)
                     ->columnSpanFull(),
                 Toggle::make('active')
                     ->label('Actif')

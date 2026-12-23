@@ -4,12 +4,9 @@ namespace App\Policies;
 
 use App\Models\Project;
 use App\Models\User;
-use App\Traits\HasRoleBasedVisibility;
 
 class ProjectPolicy
 {
-    use HasRoleBasedVisibility;
-
     public function viewAny(User $user): bool
     {
         return true;
@@ -22,31 +19,31 @@ class ProjectPolicy
 
     public function create(User $user): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function update(User $user, Project $project): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function delete(User $user, Project $project): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function restore(User $user, Project $project): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function forceDelete(User $user, Project $project): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function reorder(User $user): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 }

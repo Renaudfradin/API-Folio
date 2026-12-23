@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\HtmlContentSanitizer;
 use App\Traits\HasActiveRouteBinding;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -130,5 +131,20 @@ class Article extends Model
     public function scopeActive($query)
     {
         return $query->where('active', true);
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (Article $article): void {
+            $translations = $article->getTranslations('content');
+
+            foreach ($translations as $locale => $content) {
+                $translations[$locale] = HtmlContentSanitizer::sanitizeBlocks($content);
+            }
+
+            if ($translations !== []) {
+                $article->setTranslations('content', $translations);
+            }
+        });
     }
 }

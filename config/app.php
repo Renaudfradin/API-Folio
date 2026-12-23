@@ -107,6 +107,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Filament panel allow-list
+    |--------------------------------------------------------------------------
+    |
+    | Optional comma-separated emails allowed to access /admin. When empty,
+    | any verified user with a role may access the panel.
+    |
+    */
+
+    'panel_allowed_emails' => array_values(array_filter(array_map(
+        fn (string $email): string => strtolower(trim($email)),
+        explode(',', (string) env('FILAMENT_PANEL_ALLOWED_EMAILS', '')),
+    ))),
+
+    /*
+    |--------------------------------------------------------------------------
     | Maintenance Mode Driver
     |--------------------------------------------------------------------------
     |

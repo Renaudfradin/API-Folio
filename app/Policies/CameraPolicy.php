@@ -4,12 +4,9 @@ namespace App\Policies;
 
 use App\Models\Camera;
 use App\Models\User;
-use App\Traits\HasRoleBasedVisibility;
 
 class CameraPolicy
 {
-    use HasRoleBasedVisibility;
-
     public function viewAny(User $user): bool
     {
         return true;
@@ -22,26 +19,26 @@ class CameraPolicy
 
     public function create(User $user): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function update(User $user, Camera $camera): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function delete(User $user, Camera $camera): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function restore(User $user, Camera $camera): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function forceDelete(User $user, Camera $camera): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 }

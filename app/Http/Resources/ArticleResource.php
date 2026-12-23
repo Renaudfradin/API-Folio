@@ -25,7 +25,6 @@ class ArticleResource extends JsonResource
             'content' => $this->transformContent($article->translatedContent($locale)),
             'lang' => $locale,
             'available_langs' => $article->availableLocales(),
-            'active' => $this->active,
             'category' => new CategoryResource($this->whenLoaded('category')),
         ];
     }

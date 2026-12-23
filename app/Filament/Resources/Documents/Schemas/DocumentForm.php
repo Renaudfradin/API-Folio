@@ -21,6 +21,13 @@ class DocumentForm
                 FileUpload::make('image')
                     ->disk('scaleway')
                     ->image()
+                    ->acceptedFileTypes([
+                        'image/jpeg',
+                        'image/png',
+                        'image/webp',
+                        'image/gif',
+                        'image/avif',
+                    ])
                     ->maxSize(10240)
                     ->required(),
                 Select::make('documentable_type')

@@ -36,6 +36,11 @@ class GitHubDashboard extends Page
 {
     use HasRoleBasedVisibility;
 
+    public static function canAccess(): bool
+    {
+        return self::isCurrentUserAdmin();
+    }
+
     protected static string|UnitEnum|null $navigationGroup = 'GitHub';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCodeBracket;

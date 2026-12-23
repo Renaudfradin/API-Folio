@@ -23,6 +23,13 @@ class DocumentableRelationManager extends RelationManager
                     ->disk('scaleway')
                     ->directory('documents')
                     ->image()
+                    ->acceptedFileTypes([
+                        'image/jpeg',
+                        'image/png',
+                        'image/webp',
+                        'image/gif',
+                        'image/avif',
+                    ])
                     ->maxSize(10240)
                     ->columnSpanFull()
                     ->downloadable()

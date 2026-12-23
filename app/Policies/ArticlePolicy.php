@@ -4,12 +4,9 @@ namespace App\Policies;
 
 use App\Models\Article;
 use App\Models\User;
-use App\Traits\HasRoleBasedVisibility;
 
 class ArticlePolicy
 {
-    use HasRoleBasedVisibility;
-
     public function viewAny(User $user): bool
     {
         return true;
@@ -22,26 +19,26 @@ class ArticlePolicy
 
     public function create(User $user): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function update(User $user, Article $article): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function delete(User $user, Article $article): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function restore(User $user, Article $article): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function forceDelete(User $user, Article $article): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 }

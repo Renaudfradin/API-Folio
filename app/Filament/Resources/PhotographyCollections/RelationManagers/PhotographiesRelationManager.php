@@ -8,6 +8,7 @@ use Filament\Actions\DetachAction;
 use Filament\Actions\DetachBulkAction;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\Width;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -48,7 +49,9 @@ class PhotographiesRelationManager extends RelationManager
             ->headerActions([
                 AttachAction::make()
                     ->label('Attacher')
-                    ->modalHeading('Attacher une photographie')
+                    ->multiple()
+                    ->modalHeading('Attacher des photographies')
+                    ->modalWidth(Width::SevenExtraLarge)
                     ->tableSelect(AttachPhotographyTable::class),
             ])
             ->recordActions([

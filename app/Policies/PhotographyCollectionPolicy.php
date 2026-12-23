@@ -4,12 +4,9 @@ namespace App\Policies;
 
 use App\Models\PhotographyCollection;
 use App\Models\User;
-use App\Traits\HasRoleBasedVisibility;
 
 class PhotographyCollectionPolicy
 {
-    use HasRoleBasedVisibility;
-
     public function viewAny(User $user): bool
     {
         return true;
@@ -22,26 +19,26 @@ class PhotographyCollectionPolicy
 
     public function create(User $user): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function update(User $user, PhotographyCollection $photographyCollection): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function delete(User $user, PhotographyCollection $photographyCollection): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function restore(User $user, PhotographyCollection $photographyCollection): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 
     public function forceDelete(User $user, PhotographyCollection $photographyCollection): bool
     {
-        return self::isCurrentUserAdmin();
+        return $user->isAdmin();
     }
 }

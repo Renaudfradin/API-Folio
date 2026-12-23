@@ -35,7 +35,7 @@ class Deploy extends Command
             'route:clear' => 'Clearing route cache...',
             'view:clear' => 'Clearing view cache...',
             'cache:clear' => 'Clearing application cache...',
-            'migrate' => 'Running database migrations...',
+            'migrate --force' => 'Running database migrations...',
             'storage:link' => 'Creating storage symbolic links...',
         ];
 

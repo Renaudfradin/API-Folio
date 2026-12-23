@@ -10,6 +10,8 @@ use App\Models\Article;
 use App\Models\Camera;
 use App\Models\Category;
 use App\Models\Document;
+use Filament\Schemas\Components\Component;
+use Filament\Schemas\Components\Section;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -23,6 +25,17 @@ class ContentStatsOverview extends StatsOverviewWidget
     protected ?string $heading = 'Contenu';
 
     protected ?string $description = 'Articles, catégories, appareils et documents';
+
+    public function getSectionContentComponent(): Component
+    {
+        $component = parent::getSectionContentComponent();
+
+        if ($component instanceof Section) {
+            $component->icon(Heroicon::OutlinedDocumentText);
+        }
+
+        return $component;
+    }
 
     protected int|string|array $columnSpan = 1;
 

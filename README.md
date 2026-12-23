@@ -75,6 +75,10 @@ composer install
 http://127.0.0.1:8001
 ```
 
+Les origines CORS de production sont `https://renaudfradin.vercel.app` et `https://renaudfradinphoto.vercel.app` (sans slash final). Sur Railway, définir `CORS_ALLOWED_ORIGINS=https://renaudfradin.vercel.app,https://renaudfradinphoto.vercel.app`. Si la variable est absente, Laravel utilise déjà ces deux origines dès que `APP_ENV=production`. Le fichier `cors.json` autorise ces mêmes sites, plus le local, en lecture `GET`/`HEAD` sur le bucket objet ; il n’est pas appliqué automatiquement à Scaleway.
+
+Conservation des données : `php artisan gdpr:prune` simule la purge des candidatures et statistiques de lecture expirées. Les factures sont conservées. Utiliser `--force` uniquement en connaissance de cause.
+
 ### 📚 Documentation
 
 [API Documentation](https://api-folio.up.railway.app/api/documentation)
@@ -105,5 +109,4 @@ Voir [`bruno/README.md`](bruno/README.md) pour le détail.
 
 [Demo](https://api-folio.up.railway.app/admin)
 
-user: demo@gmail.com
-password: b$K!*g+h4:v6cjaO4SPL/
+Un compte de démonstration existe pour présenter l’application. Les identifiants ne sont pas publiés ici.

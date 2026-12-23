@@ -22,7 +22,7 @@ it('reports a healthy api and database', function () {
     $this->getJson('/api/health')
         ->assertOk()
         ->assertJsonPath('status', 'healthy')
-        ->assertJsonPath('database', 'connected')
+        ->assertJsonMissingPath('database')
         ->assertJsonStructure(['timestamp']);
 });
 
@@ -32,7 +32,7 @@ it('reports an unhealthy api when the database is disconnected', function () {
     $this->getJson('/api/health')
         ->assertServiceUnavailable()
         ->assertJsonPath('status', 'unhealthy')
-        ->assertJsonPath('database', 'disconnected');
+        ->assertJsonMissingPath('database');
 });
 
 it('lists only active cameras and shows one by slug', function () {
